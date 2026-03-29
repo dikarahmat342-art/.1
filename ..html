@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun ❤️</title>
+<style>
+  body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    text-align:center;
+    background-image: url("foto1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height:100vh;
+    color:#fff;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.35);
+    z-index:-1;
+  }
+
+  .card{
+    background: rgba(0,0,0,0.35);
+    padding:30px;
+    border-radius:20px;
+    max-width:500px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    margin:40px auto;
+  }
+
+  #form2{
+    background-image: url("foto2.jpeg");
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(6px);
+  }
+
+  input, button{
+    padding:10px;
+    margin:5px;
+    border-radius:10px;
+    border:none;
+    font-size:16px;
+  }
+
+  button{
+    background:#fff;
+    color:#ff5e7e;
+    font-weight:bold;
+    cursor:pointer;
+  }
+
+  .hidden{display:none;}
+  img, video{width:100%; border-radius:20px; margin-top:15px;}
+  #typedText{white-space:pre-line; font-size:18px; margin-top:15px;}
+  #halamanVideo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+  }
+  #videoUltah{width:100%; height:100%; object-fit:cover;}
+</style>
+</head>
+<body>
+
+<!-- Form Nama -->
+<div class="card" id="form1">
+  <h2>Masukkan Nama Kamu sayang❤️❤️</h2>
+  <input type="text" id="namaUser" placeholder="yang lengkap ya sayangku">
+  <br>
+  <button onclick="cekNama()">Lanjutkan</button>
+</div>
+
+<!-- Form Tanggal & Nama Pacar -->
+<div class="card hidden" id="form2">
+  <h2>Masukkan Tanggal lahir mu dan nama pacarmu</h2>
+  <input type="date" id="tglLahir">
+  <br>
+  <input type="text" id="namaPacar" placeholder="Nama lengkap pacar kamu">
+  <br>
+  <button onclick="cekPacar()">Submit</button>
+</div>
+
+<!-- Slide Video & Ucapan -->
+<div class="card hidden" id="slideVideo">
+  <h1>Selamat Ulang Tahun! 🎉</h1>
+  <div id="typedText"></div>
+  <button onclick="playSurprise()">Kejutan Video/Foto</button>
+  <img src="foto3.jpeg" alt="Foto Kalian" id="foto" class="hidden">
+  <video id="video" src="video kalian.mp4" controls class="hidden"></video>
+</div>
+
+<!-- Audio & Confetti -->
+<audio id="musik" src="musik_romantis.mp3" loop></audio>
+<canvas id="confetti"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+const musik = document.getElementById('musik');
+
+// autoplay musik setelah klik pertama
+document.addEventListener("click", function(){
+    musik.volume = 0.5;
+    musik.play();
+}, { once: true });
+
+// cek nama user
+function cekNama(){
+  const nama = document.getElementById('namaUser').value.trim().toLowerCase();
+  if(nama === 'alyani surya wijaya'){
+    document.getElementById('form1').classList.add('hidden');
+    document.getElementById('form2').classList.remove('hidden');
+  } else {
+    alert('YANG BENER DONG MASUKIN NAMANYA HARUS LENGKAP YA CINTA❤️❤️');
+  }
+}
+
+// cek tanggal & nama pacar
+function cekPacar(){
+  const pacar = document.getElementById('namaPacar').value.trim().toLowerCase();
+  const tgl = document.getElementById('tglLahir').value;
+  if(pacar === 'andhika rahmat alanuari' && tgl === '2004-03-30'){
+    document.getElementById('form2').classList.add('hidden');
+    document.getElementById('slideVideo').classList.remove('hidden');
+    startUcapan();
+  } else {
+    alert('Data salah, coba lagi');
+  }
+}
+
+// ucapan ketik
+function startUcapan(){
+  const txtEl = document.getElementById('typedText');
+  txtEl.textContent = '';
+  const messages = [
+    "Hai sayang...",
+    "Hari ini spesial banget, karena kamu nambah umur 💖",
+    "Aku pengen bilang, aku sayang banget sama kamu",
+    "Semoga semua impianmu tercapai tahun ini...",
+    "Dan aku selalu di sini nemenin kamu ❤️"
+  ];
+  let idx=0;
+
+  function typeLine(){
+    if(idx<messages.length){
+      let line=messages[idx];
+      let i=0;
+      function typing(){
+        if(i<line.length){
+          txtEl.textContent += line[i];
+          i++;
+          setTimeout(typing,50);
+        } else {
+          txtEl.textContent += "\n";
+          idx++;
+          setTimeout(typeLine,500);
+        }
+      }
+      typing();
+    }
+  }
+  typeLine();
+}
+
+// tombol kejutkan video/foto
+function playSurprise(){
+  const vid = document.getElementById('video');
+  const foto = document.getElementById('foto');
+
+  // tampilkan foto & video
+  foto.classList.remove('hidden');
+  vid.classList.remove('hidden');
+
+  // pause musik
+  musik.pause();
+
+  // mainkan video
+  vid.play();
+
+  // setelah video selesai, kalau mau musik nyala lagi
+  vid.onended = () => {
+    musik.play();
+  }
+}
+
+
+</script>
+
+</body>
+</html>
